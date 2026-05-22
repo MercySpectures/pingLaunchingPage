@@ -51,24 +51,23 @@ const createIcon = (emoji, color, label) => {
   return L.divIcon({
     className: 'custom-leaflet-icon',
     html: `
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <span style="
+          background: #fff; border: 1px solid #DDD6FE;
+          border-radius: 999px; padding: 4px 10px;
+          font-size: 10px; color: #6d28d9; font-weight: 700; white-space: nowrap;
+          font-family: 'DM Sans', sans-serif; box-shadow: 0 6px 18px #00000012;
+        ">${label}</span>
         <div style="
           width: 34px; height: 34px; border-radius: 50%;
           background: #fff; border: 2px solid ${color};
           display: flex; align-items: center; justify-content: center;
           font-size: 15px; box-shadow: 0 2px 12px ${color}44;
         ">${emoji}</div>
-        <span style="
-          background: #fff; border: 1px solid #DDD6FE;
-          border-radius: 6px; padding: 2px 7px;
-          font-size: 10px; color: #6d28d9; font-weight: 600; white-space: nowrap;
-          font-family: 'DM Sans', sans-serif;
-          position: absolute; top: 40px; left: 50%; transform: translateX(-50%);
-        ">${label}</span>
       </div>
     `,
-    iconSize: [34, 34],
-    iconAnchor: [17, 17]
+    iconSize: [92, 80],
+    iconAnchor: [46, 46]
   });
 };
 
@@ -253,7 +252,7 @@ export default function PingLaunch() {
         {/* ── RIGHT PANEL ── */}
         <div style={{
           position: "relative", overflow: "hidden",
-          background: `linear-gradient(145deg, ${PL} 0%, #e0e7ff 50%, ${P2} 100%)`,
+          background: "#faf9ff",
           display: "flex", alignItems: "center", justifyContent: "center"
         }}>
 
@@ -293,6 +292,11 @@ export default function PingLaunch() {
               <Marker position={[22.715, 75.865]} icon={createIcon("🏃", "#8b5cf6", "Morning Run")} />
               <Marker position={[22.710, 75.845]} icon={createIcon("📚", "#a78bfa", "Study")} />
               <Marker position={[22.728, 75.860]} icon={createIcon("💪", "#6d28d9", "Workout")} />
+              <Marker position={[22.734, 75.862]} icon={createIcon("🎉", "#c084fc", "Beach Party")} />
+              <Marker position={[22.706, 75.872]} icon={createIcon("🍔", "#f97316", "Food Run")} />
+              <Marker position={[22.719, 75.828]} icon={createIcon("🎧", "#60a5fa", "Music Meetup")} />
+              <Marker position={[22.735, 75.835]} icon={createIcon("📸", "#f472b6", "Photo Walk")} />
+              <Marker position={[22.712, 75.839]} icon={createIcon("🧘", "#10b981", "Group Yoga")} />
 
             </MapContainer>
 
@@ -336,7 +340,7 @@ export default function PingLaunch() {
 
           {/* Bottom floating card */}
           <div style={{
-            position: "absolute", bottom: "12%", left: "5%",
+            position: "absolute", bottom: "40%", left: "5%",
             background: "#fff", borderRadius: 16,
             boxShadow: `0 8px 32px ${P}20`, padding: "12px 16px",
             border: `1px solid ${PL}`, maxWidth: 160, zIndex: 2
@@ -353,11 +357,6 @@ export default function PingLaunch() {
           borderTop: `1px solid ${PL}`, background: "#faf9ff", zIndex: 10
         }}>
           <p style={{ fontSize: 11, color: "#c4b5fd" }}>© 2025 Ping · Indore, Madhya Pradesh</p>
-          <div style={{ display: "flex", gap: 20 }}>
-            {["Privacy", "Contact"].map(l => (
-              <a key={l} href="#" style={{ fontSize: 11, color: "#c4b5fd", textDecoration: "none" }}>{l}</a>
-            ))}
-          </div>
         </div>
 
       </div>
