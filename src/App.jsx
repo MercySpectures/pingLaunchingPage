@@ -212,17 +212,6 @@ export default function PingLaunch() {
           gap: 12px;
           z-index: 1000;
         }
-        .floating-card{
-          position: absolute;
-          background: #fff;
-          border-radius: 16px;
-          box-shadow: 0 8px 32px ${P}20;
-          padding: 12px 16px;
-          border: 1px solid ${PL};
-          z-index: 2;
-        }
-        .feature-card{top: 12%; right: 6%; max-width: 150px;}
-        .tip-card{bottom: 40%; left: 5%; max-width: 160px;}
         .footer-strip{
           position: absolute;
           bottom: 0;
@@ -246,11 +235,13 @@ export default function PingLaunch() {
             padding-bottom: 16px;
           }
           .left-panel { padding: 40px 24px 24px; }
-          .right-panel { min-height: 520px; padding: 0 16px 24px; align-items: stretch; justify-content: flex-start; }
+          .right-panel { min-height: 520px; padding: 0; align-items: stretch; justify-content: flex-start; }
           .map-card {
-            width: min(92vw, 420px);
-            height: clamp(320px, 64vh, 460px);
-            margin: 0 auto;
+            width: 100%;
+            height: clamp(320px, 70vh, 520px);
+            border-radius: 0;
+            box-shadow: none;
+            margin: 0;
           }
           .map-bottom-bar {
             padding: 12px 16px;
@@ -261,13 +252,6 @@ export default function PingLaunch() {
             width: 100%;
             text-align: center;
           }
-          .floating-card {
-            position: static;
-            max-width: none;
-            width: min(92vw, 420px);
-            margin: 12px auto 0;
-          }
-          .feature-card, .tip-card { margin-top: 12px; }
           .footer-strip {
             position: static;
             padding: 16px 24px;
@@ -281,15 +265,14 @@ export default function PingLaunch() {
           .email-form { flex-direction: column; }
           .email-form .inp,
           .email-form .btn { width: 100%; }
-          .right-panel { padding: 0 12px 20px; }
-          .map-card { width: 100%; height: 300px; border-radius: 22px; }
+          .right-panel { padding: 0; }
+          .map-card { width: 100%; height: 300px; border-radius: 0; }
           .map-bottom-bar {
             padding: 12px;
             gap: 10px;
           }
           .map-bottom-bar p:first-child { font-size: 11px; }
           .map-bottom-bar p:last-child { font-size: 10px; }
-          .floating-card { width: 100%; border-radius: 18px; }
           .footer-strip { padding: 14px 18px; }
         }
       `}</style>
