@@ -194,9 +194,23 @@ export default function PingLaunch() {
           position: relative;
           background: #fff;
           border-radius: 28px;
-          box-shadow: 0 32px 80px ${P}28, 0 8px 24px ${P}14;
+          box-shadow: 0 24px 70px ${P}24, 0 8px 24px ${P}14;
           overflow: hidden;
           z-index: 1;
+        }
+        .map-bottom-bar{
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: #fff;
+          border-top: 1px solid ${PL};
+          padding: 14px 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          z-index: 1000;
         }
         .floating-card{
           position: absolute;
@@ -232,17 +246,28 @@ export default function PingLaunch() {
             padding-bottom: 16px;
           }
           .left-panel { padding: 40px 24px 24px; }
-          .right-panel { min-height: 520px; padding: 0 16px 24px; }
+          .right-panel { min-height: 520px; padding: 0 16px 24px; align-items: stretch; justify-content: flex-start; }
           .map-card {
             width: min(92vw, 420px);
-            height: clamp(320px, 65vh, 460px);
+            height: clamp(320px, 64vh, 460px);
+            margin: 0 auto;
+          }
+          .map-bottom-bar {
+            padding: 12px 16px;
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          .map-bottom-bar > div:last-child {
+            width: 100%;
+            text-align: center;
           }
           .floating-card {
             position: static;
             max-width: none;
             width: min(92vw, 420px);
+            margin: 12px auto 0;
           }
-          .feature-card, .tip-card { margin-top: 16px; }
+          .feature-card, .tip-card { margin-top: 12px; }
           .footer-strip {
             position: static;
             padding: 16px 24px;
@@ -256,8 +281,15 @@ export default function PingLaunch() {
           .email-form { flex-direction: column; }
           .email-form .inp,
           .email-form .btn { width: 100%; }
-          .map-card { width: calc(100vw - 24px); height: 320px; border-radius: 22px; }
           .right-panel { padding: 0 12px 20px; }
+          .map-card { width: 100%; height: 300px; border-radius: 22px; }
+          .map-bottom-bar {
+            padding: 12px;
+            gap: 10px;
+          }
+          .map-bottom-bar p:first-child { font-size: 11px; }
+          .map-bottom-bar p:last-child { font-size: 10px; }
+          .floating-card { width: 100%; border-radius: 18px; }
           .footer-strip { padding: 14px 18px; }
         }
       `}</style>
@@ -387,12 +419,7 @@ export default function PingLaunch() {
             </MapContainer>
 
             {/* Bottom bar overlay */}
-            <div style={{
-              position: "absolute", bottom: 0, left: 0, right: 0,
-              background: "#fff", borderTop: `1px solid ${PL}`,
-              padding: "14px 20px", display: "flex", alignItems: "center", justifyContent: "space-between",
-              zIndex: 1000
-            }}>
+            <div className="map-bottom-bar">
               <div>
                 <p style={{ fontSize: 12, fontWeight: 700, color: "#0f0a1e", fontFamily: "'DM Sans', sans-serif" }}>Nearby in Indore</p>
                 <p style={{ fontSize: 11, color: "#a78bfa", fontFamily: "'DM Sans', sans-serif" }}>24 people active now</p>
@@ -401,7 +428,7 @@ export default function PingLaunch() {
                 background: P, borderRadius: 100, padding: "7px 16px",
                 fontSize: 12, fontWeight: 700, color: "#fff",
                 fontFamily: "'DM Sans', sans-serif", cursor: "pointer",
-                boxShadow: `0 4px 12px ${P}44`
+                boxShadow: `0 4px 12px ${P}44`, width: "100%", textAlign: "center"
               }}>
                 Send Ping →
               </div>
