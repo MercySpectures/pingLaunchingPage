@@ -158,19 +158,114 @@ export default function PingLaunch() {
         .custom-leaflet-icon { background: transparent; border: none; }
         .custom-leaflet-user-icon { background: transparent; border: none; }
         .leaflet-container { font-family: 'DM Sans', sans-serif; }
+        .page-shell{
+          height: 100vh;
+          width: 100vw;
+          overflow: hidden;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          background: #faf9ff;
+          position: relative;
+        }
+        .left-panel{
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 0 64px;
+          position: relative;
+          z-index: 2;
+        }
+        .email-form{
+          display: flex;
+          gap: 10px;
+          max-width: 420px;
+        }
+        .right-panel{
+          position: relative;
+          overflow: hidden;
+          background: #faf9ff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .map-card{
+          width: 360px;
+          height: 480px;
+          position: relative;
+          background: #fff;
+          border-radius: 28px;
+          box-shadow: 0 32px 80px ${P}28, 0 8px 24px ${P}14;
+          overflow: hidden;
+          z-index: 1;
+        }
+        .floating-card{
+          position: absolute;
+          background: #fff;
+          border-radius: 16px;
+          box-shadow: 0 8px 32px ${P}20;
+          padding: 12px 16px;
+          border: 1px solid ${PL};
+          z-index: 2;
+        }
+        .feature-card{top: 12%; right: 6%; max-width: 150px;}
+        .tip-card{bottom: 40%; left: 5%; max-width: 160px;}
+        .footer-strip{
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          padding: 12px 64px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-top: 1px solid ${PL};
+          background: #faf9ff;
+          z-index: 10;
+        }
+        @media (max-width: 1024px) {
+          html, body { overflow-x: hidden; overflow-y: auto; }
+          .page-shell {
+            height: auto;
+            min-height: 100vh;
+            overflow: visible;
+            grid-template-columns: 1fr;
+            padding-bottom: 16px;
+          }
+          .left-panel { padding: 40px 24px 24px; }
+          .right-panel { min-height: 520px; padding: 0 16px 24px; }
+          .map-card {
+            width: min(92vw, 420px);
+            height: clamp(320px, 65vh, 460px);
+          }
+          .floating-card {
+            position: static;
+            max-width: none;
+            width: min(92vw, 420px);
+          }
+          .feature-card, .tip-card { margin-top: 16px; }
+          .footer-strip {
+            position: static;
+            padding: 16px 24px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+          }
+        }
+        @media (max-width: 640px) {
+          .left-panel { padding: 32px 18px 20px; }
+          .email-form { flex-direction: column; }
+          .email-form .inp,
+          .email-form .btn { width: 100%; }
+          .map-card { width: calc(100vw - 24px); height: 320px; border-radius: 22px; }
+          .right-panel { padding: 0 12px 20px; }
+          .footer-strip { padding: 14px 18px; }
+        }
       `}</style>
 
-      <div style={{
-        height: "100vh", width: "100vw", overflow: "hidden",
-        display: "grid", gridTemplateColumns: "1fr 1fr",
-        background: "#faf9ff", position: "relative"
-      }}>
+      <div className="page-shell">
 
         {/* ── LEFT PANEL ── */}
-        <div style={{
-          display: "flex", flexDirection: "column", justifyContent: "center",
-          padding: "0 64px", position: "relative", zIndex: 2
-        }}>
+        <div className="left-panel">
 
           {/* Logo */}
           <div className="a1" style={{ marginBottom: 40, display: "flex", alignItems: "center", gap: 8 }}>
@@ -227,7 +322,7 @@ export default function PingLaunch() {
               <p style={{ color: "#4ade80", fontSize: 13 }}>We'll ping you the moment we launch in Indore.</p>
             </div>
           ) : (
-            <form className="a5" onSubmit={submit} style={{ display: "flex", gap: 10, maxWidth: 420 }}>
+            <form className="a5 email-form" onSubmit={submit}>
               <input
                 className="inp"
                 type="email"
@@ -250,11 +345,7 @@ export default function PingLaunch() {
         </div>
 
         {/* ── RIGHT PANEL ── */}
-        <div style={{
-          position: "relative", overflow: "hidden",
-          background: "#faf9ff",
-          display: "flex", alignItems: "center", justifyContent: "center"
-        }}>
+        <div className="right-panel">
 
           {/* Soft circle bg deco */}
           <div style={{
@@ -267,12 +358,7 @@ export default function PingLaunch() {
           }} />
 
           {/* Map card */}
-          <div style={{
-            width: 360, height: 480, position: "relative",
-            background: "#fff", borderRadius: 28,
-            boxShadow: `0 32px 80px ${P}28, 0 8px 24px ${P}14`,
-            overflow: "hidden", zIndex: 1
-          }}>
+          <div className="map-card">
             
             <MapContainer 
               center={indoreCenter} 
@@ -323,12 +409,7 @@ export default function PingLaunch() {
           </div>
 
           {/* Floating feature card */}
-          <div style={{
-            position: "absolute", top: "12%", right: "6%",
-            background: "#fff", borderRadius: 16,
-            boxShadow: `0 8px 32px ${P}20`, padding: "12px 16px",
-            border: `1px solid ${PL}`, maxWidth: 150, zIndex: 2
-          }}>
+          <div className="floating-card feature-card">
             <p style={{ fontSize: 11, fontWeight: 700, color: "#0f0a1e", marginBottom: 2, fontFamily: "'DM Sans', sans-serif" }}>Activity Squads</p>
             <p style={{ fontSize: 10, color: "#a78bfa", fontFamily: "'DM Sans', sans-serif" }}>Build trust, meet regularly</p>
             <div style={{ display: "flex", gap: 4, marginTop: 8 }}>
@@ -339,23 +420,14 @@ export default function PingLaunch() {
           </div>
 
           {/* Bottom floating card */}
-          <div style={{
-            position: "absolute", bottom: "40%", left: "5%",
-            background: "#fff", borderRadius: 16,
-            boxShadow: `0 8px 32px ${P}20`, padding: "12px 16px",
-            border: `1px solid ${PL}`, maxWidth: 160, zIndex: 2
-          }}>
+          <div className="floating-card tip-card">
             <p style={{ fontSize: 11, fontWeight: 700, color: "#0f0a1e", marginBottom: 4, fontFamily: "'DM Sans', sans-serif" }}>⚡ Real-time sharing</p>
             <p style={{ fontSize: 10, color: "#a78bfa", fontFamily: "'DM Sans', sans-serif" }}>Seamlessly meet up, no DMs needed</p>
           </div>
         </div>
 
         {/* Footer strip */}
-        <div style={{
-          position: "absolute", bottom: 0, left: 0, right: 0,
-          padding: "12px 64px", display: "flex", alignItems: "center", justifyContent: "space-between",
-          borderTop: `1px solid ${PL}`, background: "#faf9ff", zIndex: 10
-        }}>
+        <div className="footer-strip">
           <p style={{ fontSize: 11, color: "#c4b5fd" }}>© 2025 Ping · Indore, Madhya Pradesh</p>
         </div>
 
